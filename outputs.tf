@@ -16,7 +16,7 @@ output "trusted_profile_policies" {
   description = "Output of the Trusted Profile Policies"
   # Select attributes individually: referencing the whole resource object reads the deprecated `profile_id`
   # and makes Terraform emit a 'Deprecated value used' warning.
-  value = {
+  value = [{
     for k, p in ibm_iam_trusted_profile_policy.policy : k => {
       id                  = p.id
       iam_id              = p.iam_id
@@ -31,8 +31,7 @@ output "trusted_profile_policies" {
       resource_attributes = p.resource_attributes
       resource_tags       = p.resource_tags
       rule_conditions     = p.rule_conditions
-    }
-  }
+  } }]
 }
 
 output "trusted_profile_claim_rules" {
