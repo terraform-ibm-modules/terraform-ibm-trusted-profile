@@ -27,3 +27,9 @@ variable "resource_tags" {
   description = "Optional list of tags to be added to created resources"
   default     = []
 }
+
+variable "rsa_bits" {
+  type        = number
+  description = "Size of the generated RSA SSH key, in bits"
+  default     = 4096
+}
